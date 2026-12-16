@@ -370,8 +370,8 @@
     // =========================================================
     // 1. KONFIGURASI SUPABASE & BUCKET BINGOS-GALLERY
     // =========================================================
-    const SUPABASE_URL = 'https://abkehzvxmmjzhfvsuide.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_WD2vk3KJC1RZT3SOlc3r0A_8xm2pbs1';
+    const SUPABASE_URL = 'https://mghfmqzfayoppkktftdv.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_W81mpRFwxYFvGje5VlqlPA_6lXPO2dk';
     const PHOTO_BUCKET = 'bingos-gallery';
 
     const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 10)
@@ -442,7 +442,7 @@
     ];
 
     const WIN_TARGET = 2;
-    const STORAGE_KEY = 'gos_raker26_bingos_gallery_v1';
+    const STORAGE_KEY = 'gos_raker26_bingos_gallery_v2';
 
     let activeTeamId = null;
     let adminSelectedTeamId = null;
@@ -534,7 +534,9 @@
     // =========================================================
     function loadLocalProgress() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const v2 = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (v2 && Object.keys(v2).length) return v2;
+        return JSON.parse(localStorage.getItem('gos_raker26_bingos_gallery_v1') || '{}');
       } catch {
         return {};
       }
@@ -566,7 +568,7 @@
 
       const { data, error } = await sb.from('bingos_progress').select('*');
       if (error) {
-        showSyncAlert(`Database Supabase belum siap (${error.message}). Pastikan tabel bingos_progress sudah dibuat.`);
+        showSyncAlert(`Database Supabase belum siap (${error.message}). Pastikan SUPABASE_ANON_KEY & tabel bingos_progress sesuai.`);
         return;
       }
 
@@ -583,7 +585,6 @@
         const dbProofs = dbMap[tid] || {};
         const localProofs = (localSnap[tid] && localSnap[tid].photoProofs) ? localSnap[tid].photoProofs : {};
 
-        // Utamakan data Supabase; jika di device ini ada foto lokal yang belum naik, tetap pertahankan
         const merged = { ...localProofs, ...dbProofs };
         const ev = evaluateBoard(getShuffledBoardForTeam(tid), merged);
         teamProgressMap[tid] = {
@@ -618,7 +619,7 @@
       }, { onConflict: 'team_id' });
 
       if (error) {
-        showSyncAlert(`Gagal simpan ke Supabase (${error.message}). Foto baru tersimpan di HP ini saja.`);
+        showSyncAlert(`Gagal simpan ke Supabase (${error.message}). Periksa API key & RLS bingos_progress.`);
         return false;
       }
 
@@ -626,7 +627,6 @@
       return true;
     }
 
-    // Jika di HP sudah ada foto yang terlanjur tersimpan lokal, fungsi ini akan mengunggah ulang ke Supabase
     async function forcePushLocalToCloud() {
       if (!activeTeamId || !sb) return;
       const st = getTeamState(activeTeamId);
