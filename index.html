@@ -22,7 +22,7 @@
       transition: all 0.16s ease;
     }
     .bingo-cell:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
     .cell-done {
       background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%);
@@ -56,7 +56,7 @@
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">PDKT BIN(GOS)</h1>
             <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">Raker 2026</span>
           </div>
-          <p class="text-[11px] text-slate-500 hidden sm:block">Misi Kenalan 10 Kelompok • Target: 2 BINGO</p>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Photo Hunt 10 Kelompok • Upload Foto = Complete • Target: 2 BINGO</p>
         </div>
       </div>
 
@@ -79,27 +79,27 @@
       <div class="rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-6"
            style="background: linear-gradient(180deg, #E6F4F9 0%, #F5F3FF 55%, #FFFFFF 100%);">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-sky-200 text-sky-800 text-xs font-extrabold mb-3 shadow-2xs">
-          <span>🎯 25 Quest PDKT • Papan Diacak Tiap Kelompok • Menang = 2 BINGO</span>
+          <span>📸 25 Quest Foto • Upload Foto = Selesai • Menang = 2 BINGO</span>
         </div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-          Pilih Kelompokmu &amp; Mulai PDKT!
+          Pilih Kelompokmu &amp; Mulai Photo Hunt!
         </h2>
         <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
-          Keliling, ngobrol, dan foto bareng member GOS sesuai quest di papan 5x5 kelompokmu. Susunan kotaknya unik tiap kelompok, dan tim pertama yang mengumpulkan <strong>minimal 2 garis BINGO</strong> (baris, kolom, atau diagonal) memenuhi target kemenangan!
+          Setiap quest baru dianggap <strong>complete</strong> setelah tim mengunggah <strong>foto bukti</strong> yang sesuai. Susun <strong>minimal 2 garis BINGO</strong> (baris, kolom, atau diagonal) untuk mencapai target kemenangan!
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-xs">
           <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200">
-            <div class="font-extrabold text-emerald-800 mb-0.5">1. Ceklis Quest Selesai</div>
-            <p class="text-slate-600">Klik kotak quest saat foto/misi sudah berhasil dilakukan bareng tim.</p>
+            <div class="font-extrabold text-emerald-800 mb-0.5">1. Foto Sesuai Quest</div>
+            <p class="text-slate-600">Klik kotak quest lalu ambil/upload foto bukti sebagai syarat complete.</p>
           </div>
           <div class="bg-white/90 rounded-2xl p-3.5 border border-sky-200">
             <div class="font-extrabold text-sky-800 mb-0.5">2. Susun Garis BINGO</div>
-            <p class="text-slate-600">1 BINGO = 5 kotak berurutan (horizontal, vertikal, atau diagonal).</p>
+            <p class="text-slate-600">1 BINGO = 5 kotak berfoto berurutan (horizontal, vertikal, atau diagonal).</p>
           </div>
           <div class="bg-white/90 rounded-2xl p-3.5 border border-amber-200">
-            <div class="font-extrabold text-amber-800 mb-0.5">3. Capai 2 BINGO</div>
-            <p class="text-slate-600">Target kemenangan ada di <strong>2 BINGO</strong>—gaspol keliling kenalan!</p>
+            <div class="font-extrabold text-amber-800 mb-0.5">3. Capai 2 BINGO &amp; Verifikasi</div>
+            <p class="text-slate-600">Kumpulkan <strong>2 BINGO</strong>; foto tim akan muncul di panel admin untuk dicek.</p>
           </div>
         </div>
       </div>
@@ -119,14 +119,14 @@
                 Kelompok 01
               </span>
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/85 border border-slate-200 text-slate-700">
-                Papan Acak Khusus Kelompok
+                Wajib Upload Foto untuk Complete
               </span>
             </div>
             <h2 id="active-team-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
               Tim 1
             </h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Klik kotak quest setelah selesai. Kumpulkan <strong>2 BINGO</strong> untuk menuntaskan misi!
+              Klik kotak quest untuk upload foto bukti. Kumpulkan <strong>2 BINGO</strong> untuk menang!
             </p>
           </div>
 
@@ -138,7 +138,7 @@
             </div>
 
             <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200/90 shadow-2xs text-center">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Quest Selesai</div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Quest Berfoto</div>
               <div id="stat-done-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-0.5">0</div>
               <div class="text-[10px] font-bold text-slate-500">dari 25 misi</div>
             </div>
@@ -170,7 +170,7 @@
           <div>
             <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-100">Target Tercapai!</div>
             <h3 id="win-banner-title" class="text-lg sm:text-xl font-extrabold">BINGO! Kelompokmu Sudah Mengumpulkan 2+ BINGO!</h3>
-            <p class="text-xs sm:text-sm text-white/90">Lapor ke panitia untuk verifikasi foto &amp; klaim apresiasi Raker!</p>
+            <p class="text-xs sm:text-sm text-white/90">Foto bukti tim sudah tercatat untuk diverifikasi panitia di panel admin.</p>
           </div>
         </div>
         <button type="button" onclick="openWinModal()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs shadow-sm hover:bg-slate-100 shrink-0">
@@ -184,25 +184,25 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Papan Misi 5×5</h3>
-              <p class="text-xs text-slate-500">Tap kotak saat quest berhasil dijalankan bersama member GOS</p>
+              <p class="text-xs text-slate-500">Klik kotak untuk mengambil/mengunggah foto bukti quest</p>
             </div>
             <button type="button" onclick="resetCurrentTeam()"
               class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
-              Reset Ceklis Tim
+              Reset Semua Foto Tim
             </button>
           </div>
 
           <div class="overflow-x-auto pb-1">
-            <div id="bingo-grid" class="grid grid-cols-5 gap-2 sm:gap-3 min-w-[540px]"></div>
+            <div id="bingo-grid" class="grid grid-cols-5 gap-2 sm:gap-3 min-w-[560px]"></div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
             <div class="flex items-center gap-3">
               <span class="inline-flex items-center gap-1.5 font-semibold text-slate-700">
-                <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-500 inline-block"></span> Selesai
+                <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-500 inline-block"></span> Complete (Ada Foto)
               </span>
               <span class="inline-flex items-center gap-1.5 font-semibold text-slate-700">
-                <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Belum
+                <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Belum Ada Foto
               </span>
             </div>
             <span>Garis dihitung dari 5 baris, 5 kolom, dan 2 diagonal</span>
@@ -216,7 +216,7 @@
               0 garis
             </span>
           </div>
-          <p class="text-xs text-slate-500 mb-3">Minimal <strong>2 garis</strong> untuk memenuhi target menang.</p>
+          <p class="text-xs text-slate-500 mb-3">Minimal <strong>2 garis</strong> (masing-masing 5 quest berfoto) untuk menang.</p>
           <div id="completed-lines-list" class="space-y-1.5 text-xs">
             <div class="text-slate-400 italic py-2">Belum ada garis 5-sejajar yang selesai.</div>
           </div>
@@ -224,13 +224,13 @@
       </div>
     </section>
 
-    <!-- VIEW 3: PANEL PANTAUAN 10 KELOMPOK KHUSUS ADMIN (/#admin) -->
+    <!-- VIEW 3: PANEL VERIFIKASI FOTO 10 KELOMPOK KHUSUS ADMIN (/#admin) -->
     <section id="view-admin" class="hidden space-y-6">
       <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold">KHUSUS ADMIN / PANITIA</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Pantauan Progres 10 Kelompok</h2>
-          <p class="text-xs text-slate-500">Halaman ini hanya untuk panitia/admin • Target kemenangan: <strong>2 BINGO</strong>.</p>
+          <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold">KHUSUS ADMIN / VERIFIKASI</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Verifikasi Foto &amp; Progres 10 Kelompok</h2>
+          <p class="text-xs text-slate-500">Klik kelompok untuk memeriksa seluruh foto bukti quest mereka • Target kemenangan: <strong>2 BINGO</strong>.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="syncAllTeamsFromDb()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold hover:bg-slate-50">
@@ -242,10 +242,83 @@
         </div>
       </div>
 
-      <div id="admin-teams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 tabnums"></div>
+      <!-- RINGKASAN 10 KELOMPOK -->
+      <div id="admin-teams-summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 tabnums"></div>
+
+      <!-- GALERI FOTO BUKTI PER KELOMPOK -->
+      <div id="admin-photo-verification" class="space-y-4"></div>
     </section>
 
   </main>
+
+  <!-- MODAL UPLOAD / GANTI FOTO BUKTI QUEST -->
+  <div id="photo-modal" onclick="handlePhotoBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-pop relative">
+      <button type="button" onclick="closePhotoModal()" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-extrabold flex items-center justify-center">
+        ✕
+      </button>
+
+      <div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase mb-1" id="photo-modal-badge">
+        Quest #1
+      </div>
+      <h3 id="photo-modal-quest" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-4 pr-6">
+        Judul Quest
+      </h3>
+
+      <div id="photo-preview-box" class="w-full h-56 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center overflow-hidden mb-4 text-center p-3">
+        <div id="photo-placeholder" class="text-slate-400">
+          <div class="text-3xl mb-1">📷</div>
+          <p class="text-xs font-bold text-slate-600">Belum ada foto bukti</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Ambil foto langsung atau pilih gambar dari galeri</p>
+        </div>
+        <img id="photo-preview-img" src="" alt="Preview Bukti Foto" class="hidden w-full h-full object-cover" />
+      </div>
+
+      <input type="file" id="photo-file-input" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoFileChange(event)" />
+      <input type="file" id="gallery-file-input" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event)" />
+
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <button type="button" onclick="document.getElementById('photo-file-input').click()"
+          class="py-2.5 px-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs transition">
+          📸 Buka Kamera
+        </button>
+        <button type="button" onclick="document.getElementById('gallery-file-input').click()"
+          class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
+          🖼️ Pilih Galeri
+        </button>
+      </div>
+
+      <p id="photo-upload-status" class="text-xs font-bold text-slate-500 text-center mb-3 min-h-[16px]"></p>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-remove-photo" onclick="removeQuestPhoto()"
+          class="hidden px-4 py-3 rounded-2xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+          Hapus Foto
+        </button>
+        <button type="button" id="btn-save-photo" onclick="saveQuestPhoto()" disabled
+          class="flex-1 py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm shadow-md transition">
+          Simpan &amp; Tandai Complete ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ZOOM FOTO UNTUK ADMIN -->
+  <div id="zoom-modal" onclick="closeZoomModal()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-5 shadow-2xl animate-pop">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <span id="zoom-team-badge" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-extrabold">Tim 1</span>
+          <h4 id="zoom-quest-title" class="text-sm font-extrabold text-slate-900 mt-1">Quest</h4>
+        </div>
+        <button type="button" onclick="closeZoomModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-extrabold">
+          ✕
+        </button>
+      </div>
+      <img id="zoom-img" src="" alt="Bukti Foto" class="w-full max-h-[70vh] object-contain rounded-2xl bg-slate-100" />
+    </div>
+  </div>
 
   <!-- MODAL PERAYAAN SAAT MENCAPAI 2+ BINGO -->
   <div id="win-modal" onclick="handleWinBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -272,10 +345,11 @@
 
   <script>
     // =========================================================
-    // 1. KONFIGURASI SUPABASE (PROJECT LAMA)
+    // 1. KONFIGURASI SUPABASE & BUCKET BINGOS-GALLERY
     // =========================================================
     const SUPABASE_URL = 'https://abkehzvxmmjzhfvsuide.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_WD2vk3KJC1RZT3SOlc3r0A_8xm2pbs1';
+    const PHOTO_BUCKET = 'bingos-gallery';
 
     const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 10)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -329,11 +403,17 @@
     ];
 
     const WIN_TARGET = 2; // Indikator menang: 2 BINGO
-    const STORAGE_KEY = 'gos_raker26_bingos_v2';
+    const STORAGE_KEY = 'gos_raker26_bingos_gallery_v1';
 
     let activeTeamId = null;
+    let adminSelectedTeamId = null;
     let teamProgressMap = {};
     let hasCelebratedTwoBingo = false;
+
+    let editingQuestId = null;
+    let pendingPhotoFile = null;
+    let pendingPreviewUrl = null;
+    let isSavingPhoto = false;
 
     // =========================================================
     // 4. ACAK PAPAN 5x5 DETERMINISTIK PER KELOMPOK
@@ -361,7 +441,7 @@
     }
 
     // =========================================================
-    // 5. HITUNG BINGO (5 BARIS, 5 KOLOM, 2 DIAGONAL)
+    // 5. HITUNG BINGO (HANYA QUEST YANG SUDAH PUNYA FOTO)
     // =========================================================
     const WINNING_LINES = [
       [0, 1, 2, 3, 4],
@@ -384,9 +464,17 @@
       return lineIdx === 10 ? 'Diagonal Kiri-Atas → Kanan-Bawah' : 'Diagonal Kanan-Atas → Kiri-Bawah';
     }
 
-    function evaluateBoard(boardQuests, completedIds) {
+    function getCompletedIdsFromProofs(photoProofs) {
+      return Object.entries(photoProofs || {})
+        .filter(([, val]) => val && val.url)
+        .map(([qid]) => Number(qid));
+    }
+
+    function evaluateBoard(boardQuests, photoProofs) {
+      const completedIds = getCompletedIdsFromProofs(photoProofs);
       const doneSet = new Set(completedIds);
       const doneIndices = new Set();
+
       boardQuests.forEach((q, idx) => {
         if (doneSet.has(q.id)) doneIndices.add(idx);
       });
@@ -402,6 +490,7 @@
       });
 
       return {
+        completedIds,
         doneCount: doneIndices.size,
         bingoCount: completedLines.length,
         isWinner: completedLines.length >= WIN_TARGET,
@@ -411,7 +500,7 @@
     }
 
     // =========================================================
-    // 6. PENYIMPANAN & ROUTING (#admin KHUSUS ADMIN)
+    // 6. PENYIMPANAN & UPLOAD FOTO KE BINGOS-GALLERY
     // =========================================================
     function loadLocalProgress() {
       try {
@@ -422,12 +511,19 @@
     }
 
     function saveLocalProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(teamProgressMap));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(teamProgressMap));
+      } catch {
+        // Abaikan jika kuota localStorage penuh
+      }
     }
 
     function getTeamState(teamId) {
       if (!teamProgressMap[teamId]) {
-        teamProgressMap[teamId] = { completedIds: [], bingoCount: 0 };
+        teamProgressMap[teamId] = { photoProofs: {}, bingoCount: 0 };
+      }
+      if (!teamProgressMap[teamId].photoProofs) {
+        teamProgressMap[teamId].photoProofs = {};
       }
       return teamProgressMap[teamId];
     }
@@ -437,11 +533,11 @@
       const { data, error } = await sb.from('bingos_progress').select('*');
       if (!error && Array.isArray(data)) {
         data.forEach(row => {
-          const ids = Array.isArray(row.completed_ids) ? row.completed_ids : [];
-          const evalRes = evaluateBoard(getShuffledBoardForTeam(row.team_id), ids);
+          const proofs = (row.photo_proofs && typeof row.photo_proofs === 'object') ? row.photo_proofs : {};
+          const ev = evaluateBoard(getShuffledBoardForTeam(row.team_id), proofs);
           teamProgressMap[row.team_id] = {
-            completedIds: ids,
-            bingoCount: evalRes.bingoCount
+            photoProofs: proofs,
+            bingoCount: ev.bingoCount
           };
         });
         saveLocalProgress();
@@ -463,12 +559,50 @@
       await sb.from('bingos_progress').upsert({
         team_id: teamId,
         team_name: team ? team.name : `Tim ${teamId}`,
-        completed_ids: state.completedIds,
+        completed_ids: evalRes.completedIds,
+        photo_proofs: state.photoProofs,
         bingo_count: evalRes.bingoCount,
         updated_at: new Date().toISOString()
       }, { onConflict: 'team_id' });
     }
 
+    function compressImageToBlob(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => {
+              if (blob) resolve(blob);
+              else reject(new Error('Gagal mengompres foto'));
+            }, 'image/jpeg', quality);
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(blob);
+      });
+    }
+
+    // =========================================================
+    // 7. ROUTING (#admin KHUSUS ADMIN)
+    // =========================================================
     function isAdminRoute() {
       return (window.location.hash || '').toLowerCase().startsWith('#admin');
     }
@@ -503,7 +637,7 @@
     window.addEventListener('hashchange', handleRoute);
 
     // =========================================================
-    // 7. LOBBY & PAPAN KELOMPOK (TANPA PANTAU KELOMPOK LAIN)
+    // 8. LOBBY & PAPAN KELOMPOK (TANPA PANTAU KELOMPOK LAIN)
     // =========================================================
     function renderLobbyCards() {
       const grid = document.getElementById('team-grid');
@@ -517,7 +651,7 @@
             <div class="text-lg font-extrabold text-slate-900 group-hover:translate-x-0.5 transition-transform">
               ${team.name}
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">25 quest • Target 2 BINGO</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">25 quest foto • Target 2 BINGO</p>
           </div>
 
           <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold" style="color:${team.accent}">
@@ -531,7 +665,7 @@
     function selectTeam(teamId) {
       activeTeamId = teamId;
       const st = getTeamState(teamId);
-      const ev = evaluateBoard(getShuffledBoardForTeam(teamId), st.completedIds);
+      const ev = evaluateBoard(getShuffledBoardForTeam(teamId), st.photoProofs);
       hasCelebratedTwoBingo = ev.isWinner;
 
       document.getElementById('view-lobby').classList.add('hidden');
@@ -549,22 +683,139 @@
       renderLobbyCards();
     }
 
-    function toggleQuest(questId) {
+    function openPhotoModal(questId) {
       if (!activeTeamId) return;
+      editingQuestId = questId;
+      pendingPhotoFile = null;
+      pendingPreviewUrl = null;
+      isSavingPhoto = false;
+
+      document.getElementById('photo-file-input').value = '';
+      document.getElementById('gallery-file-input').value = '';
+      document.getElementById('photo-upload-status').textContent = '';
+
+      const quest = QUESTS_25.find(q => q.id === questId);
       const st = getTeamState(activeTeamId);
-      const idx = st.completedIds.indexOf(questId);
-      if (idx >= 0) {
-        st.completedIds.splice(idx, 1);
+      const existing = st.photoProofs[questId];
+
+      document.getElementById('photo-modal-badge').textContent = `Quest #${questId}`;
+      document.getElementById('photo-modal-quest').textContent = quest ? quest.text : '';
+
+      const imgEl = document.getElementById('photo-preview-img');
+      const phEl = document.getElementById('photo-placeholder');
+      const removeBtn = document.getElementById('btn-remove-photo');
+      const saveBtn = document.getElementById('btn-save-photo');
+
+      if (existing && existing.url) {
+        imgEl.src = existing.url;
+        imgEl.classList.remove('hidden');
+        phEl.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan Perubahan ✓';
       } else {
-        st.completedIds.push(questId);
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        phEl.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Simpan & Tandai Complete ✓';
       }
 
+      document.getElementById('photo-modal').classList.remove('hidden');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.add('hidden');
+      editingQuestId = null;
+      pendingPhotoFile = null;
+      pendingPreviewUrl = null;
+    }
+
+    function handlePhotoBackdrop(e) {
+      if (e.target.id === 'photo-modal') closePhotoModal();
+    }
+
+    function handlePhotoFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      pendingPhotoFile = file;
+      const localUrl = URL.createObjectURL(file);
+      pendingPreviewUrl = localUrl;
+
+      const imgEl = document.getElementById('photo-preview-img');
+      const phEl = document.getElementById('photo-placeholder');
+      const saveBtn = document.getElementById('btn-save-photo');
+
+      imgEl.src = localUrl;
+      imgEl.classList.remove('hidden');
+      phEl.classList.add('hidden');
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Simpan & Tandai Complete ✓';
+      document.getElementById('photo-upload-status').textContent = 'Foto siap disimpan.';
+    }
+
+    async function saveQuestPhoto() {
+      if (!activeTeamId || !editingQuestId || isSavingPhoto) return;
+      const st = getTeamState(activeTeamId);
+      const existing = st.photoProofs[editingQuestId];
+
+      if (!pendingPhotoFile && !(existing && existing.url)) return;
+
+      isSavingPhoto = true;
+      const saveBtn = document.getElementById('btn-save-photo');
+      const statusEl = document.getElementById('photo-upload-status');
+      saveBtn.disabled = true;
+      statusEl.textContent = 'Mengunggah foto bukti...';
+
+      let finalUrl = existing ? existing.url : '';
+
+      if (pendingPhotoFile) {
+        try {
+          const compressedBlob = await compressImageToBlob(pendingPhotoFile, 1000, 0.78);
+          let uploadedToStorage = false;
+
+          if (sb) {
+            const path = `team-${activeTeamId}/quest-${editingQuestId}-${Date.now()}.jpg`;
+            const { error: upErr } = await sb.storage
+              .from(PHOTO_BUCKET)
+              .upload(path, compressedBlob, { contentType: 'image/jpeg', upsert: true });
+
+            if (!upErr) {
+              const { data: pubData } = sb.storage.from(PHOTO_BUCKET).getPublicUrl(path);
+              if (pubData && pubData.publicUrl) {
+                finalUrl = pubData.publicUrl;
+                uploadedToStorage = true;
+              }
+            }
+          }
+
+          if (!uploadedToStorage) {
+            finalUrl = await blobToDataUrl(compressedBlob);
+          }
+        } catch {
+          statusEl.textContent = 'Gagal memproses foto. Coba foto lain.';
+          isSavingPhoto = false;
+          saveBtn.disabled = false;
+          return;
+        }
+      }
+
+      st.photoProofs[editingQuestId] = {
+        url: finalUrl,
+        uploadedAt: new Date().toISOString()
+      };
+
       const board = getShuffledBoardForTeam(activeTeamId);
-      const ev = evaluateBoard(board, st.completedIds);
+      const ev = evaluateBoard(board, st.photoProofs);
       st.bingoCount = ev.bingoCount;
 
+      await persistTeamState(activeTeamId, ev);
       renderActiveBoard();
-      persistTeamState(activeTeamId, ev);
+      closePhotoModal();
+
+      isSavingPhoto = false;
 
       if (ev.isWinner && !hasCelebratedTwoBingo) {
         hasCelebratedTwoBingo = true;
@@ -574,14 +825,32 @@
       }
     }
 
+    async function removeQuestPhoto() {
+      if (!activeTeamId || !editingQuestId || isSavingPhoto) return;
+      if (!confirm('Hapus foto bukti quest ini? Status quest akan kembali menjadi belum complete.')) return;
+
+      isSavingPhoto = true;
+      const st = getTeamState(activeTeamId);
+      delete st.photoProofs[editingQuestId];
+
+      const ev = evaluateBoard(getShuffledBoardForTeam(activeTeamId), st.photoProofs);
+      st.bingoCount = ev.bingoCount;
+      hasCelebratedTwoBingo = ev.isWinner;
+
+      await persistTeamState(activeTeamId, ev);
+      renderActiveBoard();
+      closePhotoModal();
+      isSavingPhoto = false;
+    }
+
     async function resetCurrentTeam() {
       if (!activeTeamId) return;
       const team = TEAMS_10.find(t => t.id === activeTeamId);
-      if (!confirm(`Reset semua ceklis untuk ${team ? team.name : 'kelompok ini'}?`)) return;
+      if (!confirm(`Hapus semua foto & reset progres untuk ${team ? team.name : 'kelompok ini'}?`)) return;
 
-      teamProgressMap[activeTeamId] = { completedIds: [], bingoCount: 0 };
+      teamProgressMap[activeTeamId] = { photoProofs: {}, bingoCount: 0 };
       hasCelebratedTwoBingo = false;
-      const ev = evaluateBoard(getShuffledBoardForTeam(activeTeamId), []);
+      const ev = evaluateBoard(getShuffledBoardForTeam(activeTeamId), {});
       renderActiveBoard();
       await persistTeamState(activeTeamId, ev);
     }
@@ -590,8 +859,7 @@
       const team = TEAMS_10.find(t => t.id === activeTeamId) || TEAMS_10[0];
       const board = getShuffledBoardForTeam(team.id);
       const st = getTeamState(team.id);
-      const ev = evaluateBoard(board, st.completedIds);
-      const doneSet = new Set(st.completedIds);
+      const ev = evaluateBoard(board, st.photoProofs);
 
       document.getElementById('active-team-badge').textContent = team.tag;
       document.getElementById('active-team-badge').style.backgroundColor = team.accent;
@@ -626,12 +894,13 @@
       document.getElementById('bingo-progress-bar').style.width = `${goalPct}%`;
 
       document.getElementById('bingo-grid').innerHTML = board.map((q, idx) => {
-        const isDone = doneSet.has(q.id);
+        const proof = st.photoProofs[q.id];
+        const isDone = Boolean(proof && proof.url);
         const isInWinLine = ev.winningCellIndices.has(idx);
 
         return `
-          <button type="button" onclick="toggleQuest(${q.id})"
-            class="bingo-cell text-left rounded-2xl p-2.5 sm:p-3 border-2 min-h-[106px] sm:min-h-[120px] flex flex-col justify-between cursor-pointer ${
+          <button type="button" onclick="openPhotoModal(${q.id})"
+            class="bingo-cell text-left rounded-2xl p-2.5 sm:p-3 border-2 min-h-[124px] sm:min-h-[138px] flex flex-col justify-between cursor-pointer ${
               isDone ? 'cell-done' : 'bg-slate-50/70 hover:bg-slate-100/80 border-slate-200/90'
             } ${isInWinLine ? 'cell-line-win' : ''}">
             <div class="flex items-center justify-between gap-1 w-full">
@@ -640,8 +909,10 @@
               }">
                 #${q.id}
               </span>
-              <span class="text-xs font-extrabold ${isDone ? 'text-emerald-700' : 'text-slate-300'}">
-                ${isDone ? '✓' : '○'}
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
+                isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200/70 text-slate-500'
+              }">
+                ${isDone ? '📸 Foto ✓' : '📸 Upload'}
               </span>
             </div>
 
@@ -650,6 +921,13 @@
             }">
               ${q.text}
             </p>
+
+            ${isDone
+              ? `<div class="mt-2 rounded-lg overflow-hidden h-10 w-full border border-emerald-300/80">
+                   <img src="${proof.url}" alt="Bukti Quest #${q.id}" class="w-full h-full object-cover" />
+                 </div>`
+              : `<div class="mt-2 text-[10px] font-semibold text-slate-400">Tap untuk upload foto</div>`
+            }
           </button>
         `;
       }).join('');
@@ -657,7 +935,7 @@
       document.getElementById('lines-count-pill').textContent = `${ev.completedLines.length} garis`;
       const linesListEl = document.getElementById('completed-lines-list');
       if (!ev.completedLines.length) {
-        linesListEl.innerHTML = '<div class="text-slate-400 italic py-2">Belum ada garis 5-sejajar yang selesai.</div>';
+        linesListEl.innerHTML = '<div class="text-slate-400 italic py-2">Belum ada garis 5-sejajar berfoto yang selesai.</div>';
       } else {
         linesListEl.innerHTML = ev.completedLines.map((ln, i) => `
           <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">
@@ -669,61 +947,164 @@
     }
 
     // =========================================================
-    // 8. PANEL KHUSUS ADMIN (/#admin)
+    // 9. PANEL VERIFIKASI FOTO KHUSUS ADMIN (/#admin)
     // =========================================================
     function renderAdminPanel() {
       const ranked = TEAMS_10.map(team => {
         const st = getTeamState(team.id);
-        const ev = evaluateBoard(getShuffledBoardForTeam(team.id), st.completedIds);
-        return { team, ...ev };
+        const ev = evaluateBoard(getShuffledBoardForTeam(team.id), st.photoProofs);
+        return { team, st, ...ev };
       }).sort((a, b) => {
         if (b.bingoCount !== a.bingoCount) return b.bingoCount - a.bingoCount;
         if (b.doneCount !== a.doneCount) return b.doneCount - a.doneCount;
         return a.team.id - b.team.id;
       });
 
-      document.getElementById('admin-teams-grid').innerHTML = ranked.map((item, idx) => `
-        <div class="bg-white rounded-2xl p-4 border-2 ${item.isWinner ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200/90'} flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center">
-              #${idx + 1}
-            </span>
+      if (!adminSelectedTeamId && ranked.length) {
+        adminSelectedTeamId = ranked[0].team.id;
+      }
+
+      document.getElementById('admin-teams-summary').innerHTML = ranked.map((item, idx) => {
+        const isSelected = item.team.id === adminSelectedTeamId;
+        return `
+          <button type="button" onclick="selectAdminTeam(${item.team.id})"
+            class="text-left rounded-2xl p-3.5 border-2 transition cursor-pointer ${
+              isSelected
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : item.isWinner
+                  ? 'bg-emerald-50/70 hover:bg-emerald-50 border-emerald-300 text-slate-900'
+                  : 'bg-white hover:bg-slate-50 border-slate-200/90 text-slate-900'
+            }">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-extrabold opacity-75">#${idx + 1} • ${item.team.tag}</span>
+              ${item.isWinner
+                ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${isSelected ? 'bg-emerald-400 text-slate-950' : 'bg-emerald-100 text-emerald-800'}">🏆 2+ BINGO</span>`
+                : ''
+              }
+            </div>
+            <div class="text-sm font-extrabold">${item.team.name}</div>
+            <div class="text-xs font-bold mt-1 ${isSelected ? 'text-sky-300' : 'text-sky-700'}">
+              ${item.bingoCount}/${WIN_TARGET} BINGO • ${item.doneCount}/25 foto
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const selectedItem = ranked.find(r => r.team.id === adminSelectedTeamId) || ranked[0];
+      const verContainer = document.getElementById('admin-photo-verification');
+
+      if (!selectedItem) {
+        verContainer.innerHTML = '';
+        return;
+      }
+
+      const photoCards = QUESTS_25.map(q => {
+        const proof = selectedItem.st.photoProofs[q.id];
+        const hasPhoto = Boolean(proof && proof.url);
+
+        if (!hasPhoto) {
+          return `
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3 flex flex-col justify-between min-h-[165px] opacity-75">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-extrabold text-slate-500">#${q.id}</span>
+                  <span class="text-[10px] font-bold text-slate-400">Belum ada foto</span>
+                </div>
+                <p class="text-xs font-bold text-slate-600 leading-snug">${q.text}</p>
+              </div>
+              <div class="h-24 rounded-xl border border-dashed border-slate-300 flex items-center justify-center text-[11px] text-slate-400 mt-2">
+                Menunggu foto
+              </div>
+            </div>
+          `;
+        }
+
+        const timeLabel = proof.uploadedAt
+          ? new Date(proof.uploadedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+          : '';
+
+        return `
+          <div class="rounded-2xl border-2 border-emerald-200 bg-white p-3 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">#${q.id}</span>
+                <span class="text-[10px] font-extrabold text-emerald-700">${timeLabel ? `Upload ${timeLabel}` : 'Foto Tersedia'}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-900 leading-snug mb-2">${q.text}</p>
+            </div>
+            <button type="button" onclick="openZoomPhoto(${selectedItem.team.id}, ${q.id})"
+              class="group relative h-28 w-full rounded-xl overflow-hidden border border-slate-200 cursor-pointer">
+              <img src="${proof.url}" alt="Bukti ${selectedItem.team.name} Quest #${q.id}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-lg bg-slate-900/75 text-white text-[10px] font-bold">
+                🔍 Lihat Foto
+              </span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      verContainer.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-extrabold text-sm text-slate-900">${item.team.name}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:${item.team.bg}; color:${item.team.text}">
-                  ${item.team.tag}
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold" style="background:${selectedItem.team.bg}; color:${selectedItem.team.text}">
+                  ${selectedItem.team.tag}
                 </span>
+                <h3 class="text-lg font-extrabold text-slate-900">${selectedItem.team.name}</h3>
               </div>
-              <div class="text-xs text-slate-500 mt-0.5">${item.doneCount}/25 quest selesai</div>
+              <p class="text-xs text-slate-500 mt-1">
+                Progres: <strong>${selectedItem.bingoCount} / ${WIN_TARGET} BINGO</strong> • <strong>${selectedItem.doneCount} / 25</strong> quest berfoto
+              </p>
             </div>
-          </div>
-
-          <div class="text-right">
-            <div class="text-sm font-extrabold ${item.isWinner ? 'text-emerald-700' : 'text-sky-700'}">
-              ${item.bingoCount} / ${WIN_TARGET} BINGO
-            </div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-              item.isWinner ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+              selectedItem.isWinner
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                : 'bg-slate-100 text-slate-700'
             }">
-              ${item.isWinner ? '🏆 Target Tercapai' : 'Proses'}
+              ${selectedItem.isWinner ? '🏆 Memenuhi Target 2 BINGO' : 'Belum Mencapai 2 BINGO'}
             </span>
           </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            ${photoCards}
+          </div>
         </div>
-      `).join('');
+      `;
+    }
+
+    function selectAdminTeam(teamId) {
+      adminSelectedTeamId = teamId;
+      renderAdminPanel();
+    }
+
+    function openZoomPhoto(teamId, questId) {
+      const team = TEAMS_10.find(t => t.id === teamId);
+      const quest = QUESTS_25.find(q => q.id === questId);
+      const proof = getTeamState(teamId).photoProofs[questId];
+      if (!proof || !proof.url) return;
+
+      document.getElementById('zoom-team-badge').textContent = team ? `${team.name} (${team.tag})` : `Tim ${teamId}`;
+      document.getElementById('zoom-quest-title').textContent = quest ? `#${quest.id} — ${quest.text}` : `Quest #${questId}`;
+      document.getElementById('zoom-img').src = proof.url;
+      document.getElementById('zoom-modal').classList.remove('hidden');
+    }
+
+    function closeZoomModal() {
+      document.getElementById('zoom-modal').classList.add('hidden');
     }
 
     // =========================================================
-    // 9. MODAL KEMENANGAN 2 BINGO
+    // 10. MODAL KEMENANGAN 2 BINGO
     // =========================================================
     function openWinModal() {
       const team = TEAMS_10.find(t => t.id === activeTeamId) || TEAMS_10[0];
       const st = getTeamState(team.id);
-      const ev = evaluateBoard(getShuffledBoardForTeam(team.id), st.completedIds);
+      const ev = evaluateBoard(getShuffledBoardForTeam(team.id), st.photoProofs);
 
       document.getElementById('modal-win-team').textContent = `${team.name} (${team.tag})`;
       document.getElementById('modal-win-detail').textContent =
-        `Keren! Kalian sudah mengumpulkan ${ev.bingoCount} BINGO dan ${ev.doneCount}/25 quest selesai.`;
+        `Keren! Kalian sudah mengumpulkan ${ev.bingoCount} BINGO dan ${ev.doneCount}/25 quest berfoto.`;
       document.getElementById('win-modal').classList.remove('hidden');
     }
 
@@ -736,7 +1117,7 @@
     }
 
     // =========================================================
-    // 10. INISIALISASI
+    // 11. INISIALISASI
     // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       teamProgressMap = loadLocalProgress();
