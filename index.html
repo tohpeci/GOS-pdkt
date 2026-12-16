@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDKT BIN(GOS) — Raker 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tabnums {
+      font-variant-numeric: tabular-nums;
+    }
+    .bingo-cell {
+      transition: all 0.16s ease;
+    }
+    .bingo-cell:active {
+      transform: scale(0.97);
+    }
+    .cell-done {
+      background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%);
+      border-color: #10B981 !important;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+    }
+    .cell-line-win {
+      ring: 2px solid #0284C7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25), 0 8px 20px rgba(16, 185, 129, 0.18);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="w-full bg-white/90 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-slate-900 px-3 py-1.5 rounded-xl flex items-center justify-center shadow-sm">
+          <img src="./logo-gos.png" alt="GOS" class="h-5 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;" class="text-white font-extrabold italic tracking-wider text-sm">GOS</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">PDKT BIN(GOS)</h1>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">Raker 2026</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Misi Kenalan &amp; Seru-Seruan 10 Kelompok • Target: 2 BINGO</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+          ● Live
+        </span>
+        <button type="button" id="btn-switch-team" onclick="openTeamSelector()"
+          class="hidden px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+          Ganti Kelompok
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- VIEW 1: PILIH KELOMPOK (10 KELOMPOK) -->
+    <section id="view-lobby" class="max-w-4xl mx-auto">
+      <div class="rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-6"
+           style="background: linear-gradient(180deg, #E6F4F9 0%, #F5F3FF 55%, #FFFFFF 100%);">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-sky-200 text-sky-800 text-xs font-extrabold mb-3 shadow-2xs">
+          <span>🎯 25 Quest PDKT • Papan Diacak Tiap Kelompok • Menang = 2 BINGO</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+          Pilih Kelompokmu &amp; Mulai PDKT!
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+          Keliling, ngobrol, dan foto bareng member GOS sesuai quest di papan 5x5 kelompokmu. Susunan kotaknya unik tiap kelompok, dan tim pertama yang mengumpulkan <strong>minimal 2 garis BINGO</strong> (horizontal, vertikal, atau diagonal) siap jadi pemenang!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-xs">
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200">
+            <div class="font-extrabold text-emerald-800 mb-0.5">1. Ceklis Quest Selesai</div>
+            <p class="text-slate-600">Klik kotak quest saat foto/misi sudah berhasil dilakukan bareng tim.</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-sky-200">
+            <div class="font-extrabold text-sky-800 mb-0.5">2. Susun Garis BINGO</div>
+            <p class="text-slate-600">1 BINGO = 5 kotak berurutan (baris, kolom, atau diagonal).</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-amber-200">
+            <div class="font-extrabold text-amber-800 mb-0.5">3. Capai 2 BINGO</div>
+            <p class="text-slate-600">Target kemenangan ada di <strong>2 BINGO</strong>—gaspol keliling kenalan!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID 10 KELOMPOK -->
+      <div id="team-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 tabnums"></div>
+    </section>
+
+    <!-- VIEW 2: PAPAN BINGO + LEADERBOARD 10 KELOMPOK -->
+    <section id="view-board" class="hidden space-y-6">
+      <!-- TOP BANNER KELOMPOK & INDIKATOR 2 BINGO -->
+      <div id="board-hero" class="rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm"
+           style="background: linear-gradient(135deg, #EEF2FF 0%, #E6F4F9 55%, #FFFBEB 100%);">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="active-team-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-white">
+                Kelompok 1
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/85 border border-slate-200 text-slate-700">
+                Papan Acak Khusus Kelompok
+              </span>
+            </div>
+            <h2 id="active-team-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Tim 1
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Klik kotak quest setelah selesai. Kumpulkan <strong>2 BINGO</strong> untuk menuntaskan misi!
+            </p>
+          </div>
+
+          <!-- METRIK BINGO (TARGET 2 BINGO) -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 tabnums shrink-0">
+            <div id="bingo-counter-card" class="bg-white rounded-2xl px-4 py-3 border-2 border-sky-200 shadow-2xs text-center">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">BINGO</div>
+              <div id="stat-bingo-count" class="text-2xl sm:text-3xl font-extrabold text-sky-700 mt-0.5">0 / 2</div>
+              <div id="stat-bingo-sub" class="text-[10px] font-bold text-slate-500">Butuh 2 garis</div>
+            </div>
+
+            <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200/90 shadow-2xs text-center">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Quest Selesai</div>
+              <div id="stat-done-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-0.5">0</div>
+              <div class="text-[10px] font-bold text-slate-500">dari 25 misi</div>
+            </div>
+
+            <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200/90 shadow-2xs text-center">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Status</div>
+              <div id="stat-win-badge" class="text-xs sm:text-sm font-extrabold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 mt-1.5">
+                On Progress
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR MENUJU 2 BINGO -->
+        <div class="mt-5">
+          <div class="flex justify-between items-center text-xs font-bold text-slate-700 mb-1.5 tabnums">
+            <span id="bingo-goal-text">Progress menuju target kemenangan: 0 dari 2 BINGO</span>
+            <span id="bingo-goal-pct">0%</span>
+          </div>
+          <div class="w-full h-3 bg-white/90 rounded-full overflow-hidden border border-slate-200/80">
+            <div id="bingo-progress-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANNER PERAYAAN SAAT >= 2 BINGO -->
+      <div id="win-banner" class="hidden rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pop">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">🎉</div>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-100">Target Tercapai!</div>
+            <h3 id="win-banner-title" class="text-lg sm:text-xl font-extrabold">BINGO! Kelompokmu Sudah Mengumpulkan 2+ BINGO!</h3>
+            <p class="text-xs sm:text-sm text-white/90">Lapor ke panitia untuk verifikasi foto &amp; klaim poin/apresiasi Raker!</p>
+          </div>
+        </div>
+        <button type="button" onclick="openWinModal()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs shadow-sm hover:bg-slate-100 shrink-0">
+          Lihat Detail BINGO ✨
+        </button>
+      </div>
+
+      <!-- LAYOUT UTAMA: PAPAN 5x5 + SIDEBAR GARIS & LEADERBOARD 10 TIM -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- PAPAN BINGO 5x5 -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Papan Misi 5×5</h3>
+              <p class="text-xs text-slate-500">Tap kotak saat quest berhasil dijalankan bersama member GOS</p>
+            </div>
+            <button type="button" onclick="resetCurrentTeam()"
+              class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+              Reset Ceklis Tim
+            </button>
+          </div>
+
+          <div class="overflow-x-auto pb-1">
+            <div id="bingo-grid" class="grid grid-cols-5 gap-2 sm:gap-3 min-w-[540px]"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-500 inline-block"></span> Selesai
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+                <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Belum
+              </span>
+            </div>
+            <span>Garis dihitung dari 5 baris, 5 kolom, dan 2 diagonal</span>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: GARIS TERBENTUK + KLASEMEN 10 KELOMPOK -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold text-slate-900">Garis BINGO Terbentuk</h3>
+              <span id="lines-count-pill" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold tabnums">
+                0 garis
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Minimal <strong>2 garis</strong> untuk memenuhi syarat menang.</p>
+            <div id="completed-lines-list" class="space-y-1.5 text-xs">
+              <div class="text-slate-400 italic py-2">Belum ada garis 5-sejajar yang selesai.</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-extrabold text-slate-900">Pantauan 10 Kelompok</h3>
+              <button type="button" onclick="syncAllTeamsFromDb()" class="text-[11px] font-bold text-sky-700 hover:underline">
+                ↻ Refresh
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Urutan berdasarkan jumlah BINGO (target 2) &amp; quest selesai</p>
+            <div id="leaderboard-list" class="space-y-2 max-h-80 overflow-y-auto pr-1 tabnums"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PERAYAAN SAAT MENCAPAI 2+ BINGO -->
+  <div id="win-modal" onclick="handleWinBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl border border-slate-100 animate-pop relative">
+      <button type="button" onclick="closeWinModal()" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-extrabold flex items-center justify-center">
+        ✕
+      </button>
+
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-5xl mb-4 shadow-sm">
+        🏆
+      </div>
+      <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 mb-1">2 BINGO Tercapai!</div>
+      <h3 id="modal-win-team" class="text-2xl font-extrabold text-slate-900 mb-1">Tim 1</h3>
+      <p id="modal-win-detail" class="text-xs font-semibold text-slate-600 mb-6">
+        Kamu sudah mengumpulkan 2 garis BINGO!
+      </p>
+
+      <button type="button" onclick="closeWinModal()" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
+        Lanjut Main / Cek Papan →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. KONFIGURASI SUPABASE (GUNAKAN PROJECT LAMA)
+    // =========================================================
+    const SUPABASE_URL = 'https://abkehzvxmmjzhfvsuide.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_WD2vk3KJC1RZT3SOlc3r0A_8xm2pbs1';
+
+    const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 10)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // =========================================================
+    // 2. DATA 10 KELOMPOK (PALET CERIA ALA DISC)
+    // =========================================================
+    const TEAMS_10 = [
+      { id: 1,  name: 'Tim 1',  tag: 'Kelompok 01', accent: '#EF4444', bg: '#FEE2E2', text: '#B91C1C', seed: 101 },
+      { id: 2,  name: 'Tim 2',  tag: 'Kelompok 02', accent: '#F97316', bg: '#FFEDD5', text: '#C2410C', seed: 202 },
+      { id: 3,  name: 'Tim 3',  tag: 'Kelompok 03', accent: '#F59E0B', bg: '#FEF3C7', text: '#B45309', seed: 303 },
+      { id: 4,  name: 'Tim 4',  tag: 'Kelompok 04', accent: '#EAB308', bg: '#FEF9C3', text: '#A16207', seed: 404 },
+      { id: 5,  name: 'Tim 5',  tag: 'Kelompok 05', accent: '#10B981', bg: '#D1FAE5', text: '#047857', seed: 505 },
+      { id: 6,  name: 'Tim 6',  tag: 'Kelompok 06', accent: '#14B8A6', bg: '#CCFBF1', text: '#0F766E', seed: 606 },
+      { id: 7,  name: 'Tim 7',  tag: 'Kelompok 07', accent: '#0284C7', bg: '#E0F2FE', text: '#0369A1', seed: 707 },
+      { id: 8,  name: 'Tim 8',  tag: 'Kelompok 08', accent: '#3B82F6', bg: '#DBEAFE', text: '#1D4ED8', seed: 808 },
+      { id: 9,  name: 'Tim 9',  tag: 'Kelompok 09', accent: '#6366F1', bg: '#E0E7FF', text: '#4338CA', seed: 909 },
+      { id: 10, name: 'Tim 10', tag: 'Kelompok 10', accent: '#8B5CF6', bg: '#EDE9FE', text: '#6D28D9', seed: 1010 }
+    ];
+
+    // =========================================================
+    // 3. DATA 25 QUEST PDKT RAKER 2026
+    // =========================================================
+    const QUESTS_25 = [
+      { id: 1,  text: 'Foto Dengan Anak Expansion' },
+      { id: 2,  text: 'Foto Dengan 3 Orang Bekasi' },
+      { id: 3,  text: 'Cari Anggota teammu yang sering Belanja Online' },
+      { id: 4,  text: 'Foto bareng anggota termuda di team kalian' },
+      { id: 5,  text: 'Foto bareng temen GOS yang suka lari (pose lari)' },
+      { id: 6,  text: 'Foto pose tiduran di rumput (min. 3 anggota)' },
+      { id: 7,  text: 'Foto bareng temen GOS yang fans MU (proof:)' },
+      { id: 8,  text: 'Pose seolah-olah tim kamu dapet 100jt' },
+      { id: 9,  text: 'Foto bareng share holder GOS' },
+      { id: 10, text: 'Foto bareng temen yang udah 2 tahun di GOS' },
+      { id: 11, text: 'Foto 3 member GOS dengan department yang berbeda' },
+      { id: 12, text: 'Foto 2 orang zodiak GEMINI' },
+      { id: 13, text: 'Foto bareng temen yang baru 3 bulan di GOS' },
+      { id: 14, text: 'Cari anggota team yang anak pertama' },
+      { id: 15, text: 'Foto bareng 2 temen GD' },
+      { id: 16, text: 'Cari anggota team yang rumahnya paling jauh' },
+      { id: 17, text: 'Pose love bareng leader department' },
+      { id: 18, text: 'Foto bareng temen GOS yang seleb (folls IG >1k)' },
+      { id: 19, text: 'Foto bareng temen GOS yang pake celana melorot' },
+      { id: 20, text: 'Foto pose About You 1975 (minimal 3 orang)' },
+      { id: 21, text: 'Foto bareng anak Community/Ops yang pegang region Palembang' },
+      { id: 22, text: 'Foto bareng anggota team yang tingginya >170cm' },
+      { id: 23, text: 'Pose apapun tentang Doomsday' },
+      { id: 24, text: 'Pose "ini statement, aku yang paling baddie"' },
+      { id: 25, text: 'Pose "OBH Combi Sachet"' }
+    ];
+
+    const WIN_TARGET = 2; // Indikator menang: 2 BINGO
+    const STORAGE_KEY = 'gos_raker26_bingos_v1';
+
+    let activeTeamId = null;
+    let teamProgressMap = {}; // { [teamId]: { completedIds: number[], bingoCount: number } }
+    let hasCelebratedTwoBingo = false;
+
+    // =========================================================
+    // 4. ACAK PAPAN 5x5 DETERMINISTIK PER KELOMPOK
+    // =========================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function getShuffledBoardForTeam(teamId) {
+      const team = TEAMS_10.find(t => t.id === teamId) || TEAMS_10[0];
+      const rng = mulberry32(team.seed * 7919 + team.id * 104729);
+      const arr = [...QUESTS_25];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // =========================================================
+    // 5. HITUNG BINGO (5 BARIS, 5 KOLOM, 2 DIAGONAL)
+    // =========================================================
+    const WINNING_LINES = [
+      // 5 Baris
+      [0, 1, 2, 3, 4],
+      [5, 6, 7, 8, 9],
+      [10, 11, 12, 13, 14],
+      [15, 16, 17, 18, 19],
+      [20, 21, 22, 23, 24],
+      // 5 Kolom
+      [0, 5, 10, 15, 20],
+      [1, 6, 11, 16, 21],
+      [2, 7, 12, 17, 22],
+      [3, 8, 13, 18, 23],
+      [4, 9, 14, 19, 24],
+      // 2 Diagonal
+      [0, 6, 12, 18, 24],
+      [4, 8, 12, 16, 20]
+    ];
+
+    function getLineLabel(lineIdx) {
+      if (lineIdx < 5) return `Baris ${lineIdx + 1}`;
+      if (lineIdx < 10) return `Kolom ${lineIdx - 4}`;
+      return lineIdx === 10 ? 'Diagonal Kiri-Atas → Kanan-Bawah' : 'Diagonal Kanan-Atas → Kiri-Bawah';
+    }
+
+    function evaluateBoard(boardQuests, completedIds) {
+      const doneSet = new Set(completedIds);
+      const doneIndices = new Set();
+      boardQuests.forEach((q, idx) => {
+        if (doneSet.has(q.id)) doneIndices.add(idx);
+      });
+
+      const completedLines = [];
+      const winningCellIndices = new Set();
+
+      WINNING_LINES.forEach((indices, lineIdx) => {
+        const isComplete = indices.every(i => doneIndices.has(i));
+        if (isComplete) {
+          completedLines.push({ index: lineIdx, label: getLineLabel(lineIdx), indices });
+          indices.forEach(i => winningCellIndices.add(i));
+        }
+      });
+
+      return {
+        doneCount: doneIndices.size,
+        bingoCount: completedLines.length,
+        isWinner: completedLines.length >= WIN_TARGET,
+        completedLines,
+        winningCellIndices
+      };
+    }
+
+    // =========================================================
+    // 6. PENYIMPANAN LOKAL & SUPABASE
+    // =========================================================
+    function loadLocalProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(teamProgressMap));
+    }
+
+    function getTeamState(teamId) {
+      if (!teamProgressMap[teamId]) {
+        teamProgressMap[teamId] = { completedIds: [], bingoCount: 0 };
+      }
+      return teamProgressMap[teamId];
+    }
+
+    async function syncAllTeamsFromDb() {
+      if (!sb) return;
+      const { data, error } = await sb.from('bingos_progress').select('*');
+      if (!error && Array.isArray(data)) {
+        data.forEach(row => {
+          const ids = Array.isArray(row.completed_ids) ? row.completed_ids : [];
+          const evalRes = evaluateBoard(getShuffledBoardForTeam(row.team_id), ids);
+          teamProgressMap[row.team_id] = {
+            completedIds: ids,
+            bingoCount: evalRes.bingoCount
+          };
+        });
+        saveLocalProgress();
+        renderLobbyCards();
+        if (activeTeamId) renderActiveBoard();
+      }
+    }
+
+    async function persistTeamState(teamId, evalRes) {
+      saveLocalProgress();
+      if (!sb) return;
+
+      const team = TEAMS_10.find(t => t.id === teamId);
+      const state = getTeamState(teamId);
+
+      await sb.from('bingos_progress').upsert({
+        team_id: teamId,
+        team_name: team ? team.name : `Tim ${teamId}`,
+        completed_ids: state.completedIds,
+        bingo_count: evalRes.bingoCount,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'team_id' });
+    }
+
+    // =========================================================
+    // 7. RENDER LOBBY & PAPAN BINGO
+    // =========================================================
+    function renderLobbyCards() {
+      const grid = document.getElementById('team-grid');
+      grid.innerHTML = TEAMS_10.map(team => {
+        const board = getShuffledBoardForTeam(team.id);
+        const st = getTeamState(team.id);
+        const ev = evaluateBoard(board, st.completedIds);
+
+        return `
+          <button type="button" onclick="selectTeam(${team.id})"
+            class="text-left bg-white hover:bg-slate-50/90 rounded-3xl p-4 border-2 transition shadow-2xs flex flex-col justify-between group cursor-pointer ${ev.isWinner ? 'border-emerald-400 ring-2 ring-emerald-200' : 'border-slate-200/90 hover:border-slate-300'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold" style="background:${team.bg}; color:${team.text}">
+                  ${team.tag}
+                </span>
+                ${ev.isWinner
+                  ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">🏆 MENANG</span>'
+                  : `<span class="text-xs font-extrabold" style="color:${team.accent}">${ev.bingoCount}/${WIN_TARGET} BINGO</span>`
+                }
+              </div>
+              <div class="text-lg font-extrabold text-slate-900 group-hover:translate-x-0.5 transition-transform">
+                ${team.name}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">
+                ${ev.doneCount}/25 quest selesai
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold" style="color:${team.accent}">
+              <span>Buka Papan</span>
+              <span>→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTeam(teamId) {
+      activeTeamId = teamId;
+      const st = getTeamState(teamId);
+      const ev = evaluateBoard(getShuffledBoardForTeam(teamId), st.completedIds);
+      hasCelebratedTwoBingo = ev.isWinner;
+
+      document.getElementById('view-lobby').classList.add('hidden');
+      document.getElementById('view-board').classList.remove('hidden');
+      document.getElementById('btn-switch-team').classList.remove('hidden');
+      renderActiveBoard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTeamSelector() {
+      activeTeamId = null;
+      document.getElementById('view-board').classList.add('hidden');
+      document.getElementById('view-lobby').classList.remove('hidden');
+      document.getElementById('btn-switch-team').classList.add('hidden');
+      renderLobbyCards();
+    }
+
+    function toggleQuest(questId) {
+      if (!activeTeamId) return;
+      const st = getTeamState(activeTeamId);
+      const idx = st.completedIds.indexOf(questId);
+      if (idx >= 0) {
+        st.completedIds.splice(idx, 1);
+      } else {
+        st.completedIds.push(questId);
+      }
+
+      const board = getShuffledBoardForTeam(activeTeamId);
+      const ev = evaluateBoard(board, st.completedIds);
+      st.bingoCount = ev.bingoCount;
+
+      renderActiveBoard();
+      persistTeamState(activeTeamId, ev);
+
+      if (ev.isWinner && !hasCelebratedTwoBingo) {
+        hasCelebratedTwoBingo = true;
+        openWinModal();
+      } else if (!ev.isWinner) {
+        hasCelebratedTwoBingo = false;
+      }
+    }
+
+    async function resetCurrentTeam() {
+      if (!activeTeamId) return;
+      const team = TEAMS_10.find(t => t.id === activeTeamId);
+      if (!confirm(`Reset semua ceklis untuk ${team ? team.name : 'kelompok ini'}?`)) return;
+
+      teamProgressMap[activeTeamId] = { completedIds: [], bingoCount: 0 };
+      hasCelebratedTwoBingo = false;
+      const ev = evaluateBoard(getShuffledBoardForTeam(activeTeamId), []);
+      renderActiveBoard();
+      await persistTeamState(activeTeamId, ev);
+    }
+
+    function renderActiveBoard() {
+      const team = TEAMS_10.find(t => t.id === activeTeamId) || TEAMS_10[0];
+      const board = getShuffledBoardForTeam(team.id);
+      const st = getTeamState(team.id);
+      const ev = evaluateBoard(board, st.completedIds);
+      const doneSet = new Set(st.completedIds);
+
+      document.getElementById('active-team-badge').textContent = team.tag;
+      document.getElementById('active-team-badge').style.backgroundColor = team.accent;
+      document.getElementById('active-team-title').textContent = team.name;
+
+      document.getElementById('stat-bingo-count').textContent = `${ev.bingoCount} / ${WIN_TARGET}`;
+      document.getElementById('stat-bingo-sub').textContent = ev.isWinner ? 'Target tercapai!' : `Butuh ${Math.max(0, WIN_TARGET - ev.bingoCount)} lagi`;
+      document.getElementById('stat-done-count').textContent = `${ev.doneCount}`;
+
+      const winBadge = document.getElementById('stat-win-badge');
+      const winBanner = document.getElementById('win-banner');
+      const bingoCard = document.getElementById('bingo-counter-card');
+
+      if (ev.isWinner) {
+        winBadge.textContent = '🏆 2+ BINGO!';
+        winBadge.className = 'text-xs sm:text-sm font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-xl px-2.5 py-1.5 mt-1.5';
+        winBanner.classList.remove('hidden');
+        document.getElementById('win-banner-title').textContent =
+          `BINGO! ${team.name} Sudah Mengumpulkan ${ev.bingoCount} BINGO (Target: ${WIN_TARGET})!`;
+        bingoCard.className = 'bg-emerald-50 rounded-2xl px-4 py-3 border-2 border-emerald-400 shadow-2xs text-center';
+      } else {
+        winBadge.textContent = 'Target: 2 BINGO';
+        winBadge.className = 'text-xs sm:text-sm font-extrabold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 mt-1.5';
+        winBanner.classList.add('hidden');
+        bingoCard.className = 'bg-white rounded-2xl px-4 py-3 border-2 border-sky-200 shadow-2xs text-center';
+      }
+
+      const goalPct = Math.min(100, Math.round((ev.bingoCount / WIN_TARGET) * 100));
+      document.getElementById('bingo-goal-text').textContent =
+        `Progress menuju target kemenangan: ${Math.min(ev.bingoCount, WIN_TARGET)} dari ${WIN_TARGET} BINGO`;
+      document.getElementById('bingo-goal-pct').textContent = `${goalPct}%`;
+      document.getElementById('bingo-progress-bar').style.width = `${goalPct}%`;
+
+      // Render 25 kotak 5x5
+      const gridEl = document.getElementById('bingo-grid');
+      gridEl.innerHTML = board.map((q, idx) => {
+        const isDone = doneSet.has(q.id);
+        const isInWinLine = ev.winningCellIndices.has(idx);
+
+        return `
+          <button type="button" onclick="toggleQuest(${q.id})"
+            class="bingo-cell text-left rounded-2xl p-2.5 sm:p-3 border-2 min-h-[102px] sm:min-h-[116px] flex flex-col justify-between cursor-pointer ${
+              isDone ? 'cell-done' : 'bg-slate-50/70 hover:bg-slate-100/80 border-slate-200/90'
+            } ${isInWinLine ? 'cell-line-win' : ''}">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tabnums ${
+                isDone ? 'bg-emerald-600 text-white' : 'bg-white text-slate-500 border border-slate-200'
+              }">
+                #${q.id}
+              </span>
+              <span class="text-xs font-extrabold ${isDone ? 'text-emerald-700' : 'text-slate-300'}">
+                ${isDone ? '✓' : '○'}
+              </span>
+            </div>
+
+            <p class="text-[11px] sm:text-xs font-bold leading-snug mt-2 ${
+              isDone ? 'text-slate-900' : 'text-slate-700'
+            }">
+              ${q.text}
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      // Garis BINGO terbentuk
+      document.getElementById('lines-count-pill').textContent = `${ev.completedLines.length} garis`;
+      const linesListEl = document.getElementById('completed-lines-list');
+      if (!ev.completedLines.length) {
+        linesListEl.innerHTML = '<div class="text-slate-400 italic py-2">Belum ada garis 5-sejajar yang selesai.</div>';
+      } else {
+        linesListEl.innerHTML = ev.completedLines.map((ln, i) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">
+            <span>BINGO #${i + 1}: ${ln.label}</span>
+            <span>✓</span>
+          </div>
+        `).join('');
+      }
+
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const ranked = TEAMS_10.map(team => {
+        const st = getTeamState(team.id);
+        const ev = evaluateBoard(getShuffledBoardForTeam(team.id), st.completedIds);
+        return { team, ...ev };
+      }).sort((a, b) => {
+        if (b.bingoCount !== a.bingoCount) return b.bingoCount - a.bingoCount;
+        if (b.doneCount !== a.doneCount) return b.doneCount - a.doneCount;
+        return a.team.id - b.team.id;
+      });
+
+      document.getElementById('leaderboard-list').innerHTML = ranked.map((item, idx) => {
+        const isCurrent = item.team.id === activeTeamId;
+        return `
+          <button type="button" onclick="selectTeam(${item.team.id})"
+            class="w-full text-left flex items-center justify-between px-3 py-2 rounded-xl border transition ${
+              isCurrent ? 'bg-sky-50/90 border-sky-300' : 'bg-slate-50/70 hover:bg-slate-100 border-slate-200/70'
+            }">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 text-xs font-extrabold text-slate-400">#${idx + 1}</span>
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${item.team.accent}"></span>
+              <div>
+                <div class="text-xs font-extrabold text-slate-800">${item.team.name}</div>
+                <div class="text-[10px] text-slate-500">${item.doneCount}/25 quest</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                item.isWinner ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-slate-700 border border-slate-200'
+              }">
+                ${item.bingoCount}/${WIN_TARGET} BINGO
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 8. MODAL KEMENANGAN 2 BINGO
+    // =========================================================
+    function openWinModal() {
+      const team = TEAMS_10.find(t => t.id === activeTeamId) || TEAMS_10[0];
+      const st = getTeamState(team.id);
+      const ev = evaluateBoard(getShuffledBoardForTeam(team.id), st.completedIds);
+
+      document.getElementById('modal-win-team').textContent = `${team.name} (${team.tag})`;
+      document.getElementById('modal-win-detail').textContent =
+        `Keren! Kalian sudah mengumpulkan ${ev.bingoCount} BINGO dan ${ev.doneCount}/25 quest selesai.`;
+      document.getElementById('win-modal').classList.remove('hidden');
+    }
+
+    function closeWinModal() {
+      document.getElementById('win-modal').classList.add('hidden');
+    }
+
+    function handleWinBackdrop(e) {
+      if (e.target.id === 'win-modal') closeWinModal();
+    }
+
+    // =========================================================
+    // 9. INISIALISASI
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      teamProgressMap = loadLocalProgress();
+      renderLobbyCards();
+      syncAllTeamsFromDb();
+    });
+  </script>
+</body>
+</html>
