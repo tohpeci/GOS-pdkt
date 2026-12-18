@@ -98,7 +98,7 @@
           <span>📸 25 Quest Foto • Upload Foto = Selesai • Menang = 2 BINGO</span>
         </div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-          Pilih Kelompokmu &amp; Mulai Photo Hunt!
+          Pilih Kelompokmu & Mulai Photo Hunt!
         </h2>
         <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
           Setiap quest baru dianggap <strong>complete</strong> setelah tim mengunggah <strong>foto bukti</strong> yang sesuai. Susun <strong>minimal 2 garis BINGO</strong> (baris, kolom, atau diagonal) untuk mencapai target kemenangan!
@@ -114,7 +114,7 @@
             <p class="text-slate-600">1 BINGO = 5 kotak berfoto berurutan (horizontal, vertikal, atau diagonal).</p>
           </div>
           <div class="bg-white/90 rounded-2xl p-3.5 border border-amber-200">
-            <div class="font-extrabold text-amber-800 mb-0.5">3. Capai 2 BINGO &amp; Verifikasi</div>
+            <div class="font-extrabold text-amber-800 mb-0.5">3. Capai 2 BINGO & Verifikasi</div>
             <p class="text-slate-600">Kumpulkan <strong>2 BINGO</strong>; foto tim otomatis tampil di panel admin.</p>
           </div>
         </div>
@@ -214,7 +214,6 @@
             </div>
           </div>
 
-          <!-- Grid 5x5 pas di layar HP tanpa terpotong -->
           <div class="w-full overflow-x-hidden">
             <div id="bingo-grid" class="grid grid-cols-5 gap-1.5 sm:gap-3 w-full"></div>
           </div>
@@ -252,14 +251,17 @@
       <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold">KHUSUS ADMIN / VERIFIKASI</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Verifikasi Foto &amp; Progres 10 Kelompok</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Verifikasi Foto & Progres 10 Kelompok</h2>
           <p class="text-xs text-slate-500">Klik kelompok untuk memeriksa foto bukti quest • Auto-sync aktif setiap 10 detik.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="syncAllTeamsFromDb()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold hover:bg-slate-50">
-            ↻ Refresh Data
+          <button type="button" onclick="resetLocalCacheAndSync()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+            ↻ Reset Cache & Sync
           </button>
-          <a href="#" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+          <button type="button" onclick="resetAllTeamsTrial()" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+            ⚠️ Reset Semua Trial
+          </button>
+          <a href="#" class="px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
             Kembali ke Lobby
           </a>
         </div>
@@ -321,7 +323,7 @@
         </button>
         <button type="button" id="btn-save-photo" onclick="saveQuestPhoto()" disabled
           class="flex-1 py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm shadow-md transition">
-          Simpan &amp; Tandai Complete ✓
+          Simpan & Tandai Complete ✓
         </button>
       </div>
     </div>
@@ -530,7 +532,7 @@
     }
 
     // =========================================================
-    // 6. PENYIMPANAN & SINKRONISASI SUPABASE
+    // 6. PENYIMPANAN & SINKRONISASI SUPABASE (DB = SOURCE OF TRUTH)
     // =========================================================
     function loadLocalProgress() {
       try {
@@ -548,6 +550,13 @@
       } catch {}
     }
 
+    function clearAllLocalKeys() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem('gos_raker26_bingos_gallery_v1');
+      } catch {}
+    }
+
     function getTeamState(teamId) {
       if (!teamProgressMap[teamId]) {
         teamProgressMap[teamId] = { photoProofs: {}, bingoCount: 0 };
@@ -559,9 +568,8 @@
     }
 
     async function syncAllTeamsFromDb() {
-      const localSnap = loadLocalProgress();
       if (!sb) {
-        teamProgressMap = localSnap;
+        teamProgressMap = loadLocalProgress();
         showSyncAlert('Koneksi Supabase belum aktif.');
         return;
       }
@@ -580,15 +588,13 @@
         dbMap[tid] = dbProofs;
       });
 
+      // Supabase sebagai source of truth agar data yang dihapus di DB tidak nyangkut di browser
       TEAMS_10.forEach(t => {
         const tid = t.id;
         const dbProofs = dbMap[tid] || {};
-        const localProofs = (localSnap[tid] && localSnap[tid].photoProofs) ? localSnap[tid].photoProofs : {};
-
-        const merged = { ...localProofs, ...dbProofs };
-        const ev = evaluateBoard(getShuffledBoardForTeam(tid), merged);
+        const ev = evaluateBoard(getShuffledBoardForTeam(tid), dbProofs);
         teamProgressMap[tid] = {
-          photoProofs: merged,
+          photoProofs: dbProofs,
           bingoCount: ev.bingoCount
         };
       });
@@ -600,6 +606,51 @@
       } else if (activeTeamId) {
         renderActiveBoard();
       }
+    }
+
+    async function resetLocalCacheAndSync() {
+      clearAllLocalKeys();
+      teamProgressMap = {};
+      await syncAllTeamsFromDb();
+      alert('Cache lokal dibersihkan & data sudah disinkronkan ulang dari Supabase!');
+    }
+
+    async function resetAdminSingleTeam(teamId) {
+      const team = TEAMS_10.find(t => t.id === teamId);
+      if (!confirm(`Hapus semua foto & progres untuk ${team ? team.name : 'Tim ' + teamId} di Supabase dan browser?`)) return;
+
+      if (sb) {
+        const { error } = await sb.from('bingos_progress').delete().eq('team_id', teamId);
+        if (error) {
+          showSyncAlert(`Gagal hapus di Supabase (${error.message}).`);
+          return;
+        }
+      }
+
+      teamProgressMap[teamId] = { photoProofs: {}, bingoCount: 0 };
+      saveLocalProgress();
+      renderAdminPanel();
+      alert(`${team ? team.name : 'Tim ' + teamId} berhasil direset!`);
+    }
+
+    async function resetAllTeamsTrial() {
+      if (!confirm('Hapus SEMUA data trial (Tim 1–10) di Supabase dan browser?')) return;
+
+      if (sb) {
+        const { error } = await sb.from('bingos_progress').delete().gt('team_id', 0);
+        if (error) {
+          showSyncAlert(`Gagal reset semua tim di Supabase (${error.message}).`);
+          return;
+        }
+      }
+
+      clearAllLocalKeys();
+      teamProgressMap = {};
+      TEAMS_10.forEach(t => {
+        teamProgressMap[t.id] = { photoProofs: {}, bingoCount: 0 };
+      });
+      renderAdminPanel();
+      alert('Semua data trial (Tim 1–10) berhasil dibersihkan!');
     }
 
     async function persistTeamState(teamId, evalRes) {
@@ -1167,7 +1218,7 @@
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold" style="background:${selectedItem.team.bg}; color:${selectedItem.team.text}">
                   ${selectedItem.team.tag}
                 </span>
@@ -1181,13 +1232,19 @@
                 Urutan papan acak tim • Progres: <strong>${selectedItem.bingoCount} / ${WIN_TARGET} BINGO</strong> • <strong>${selectedItem.doneCount} / 25</strong> quest berfoto
               </p>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
-              selectedItem.isWinner
-                ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                : 'bg-slate-100 text-slate-700'
-            }">
-              ${selectedItem.isWinner ? '🏆 Memenuhi Target 2 BINGO' : 'Belum Mencapai 2 BINGO'}
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                selectedItem.isWinner
+                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  : 'bg-slate-100 text-slate-700'
+              }">
+                ${selectedItem.isWinner ? '🏆 Memenuhi Target 2 BINGO' : 'Belum Mencapai 2 BINGO'}
+              </span>
+              <button type="button" onclick="resetAdminSingleTeam(${selectedItem.team.id})"
+                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold cursor-pointer">
+                🗑 Reset Tim Ini
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
